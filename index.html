@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apology Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f9f9f9;
+        }
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .button {
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .forgive { background-color: #ff4c4c; color: white; }
+        .play { background-color: #4CAF50; color: white; }
+        .share { background-color: #25D366; color: white; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>I'm Sorry</h1>
+        <p>Please forgive me!</p>
+        <button class="button forgive">Forgive Me</button>
+        <button class="button play" onClick="playMusic()">Play Music</button>
+        <button class="button share" onClick="shareOnWhatsApp()">Share on WhatsApp</button>
+    </div>
+    <script>
+        function playMusic() {
+            // Function to play music
+            var audio = new Audio('path_to_your_music_file.mp3');
+            audio.play();
+        }
+        function shareOnWhatsApp() {
+            var text = encodeURIComponent("Check out this apology page!");
+            var url = encodeURIComponent(window.location.href);
+            window.open(`https://wa.me/?text=${text} ${url}`,'_blank');
+        }
+    </script>
+</body>
+</html>
